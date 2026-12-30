@@ -1,0 +1,3 @@
+Understanding the environments in which life could exist beyond Earth is a fundamental goal of planetary science. Such investigations also inform planetary protection by helping identify environments that could potentially support terrestrial microorganisms.
+
+My research investigates the formation, stability, and environmental suitability of liquid water and aqueous solutions on planetary bodies, with particular emphasis on brines in the Martian near-surface. I combine spacecraft observations, laboratory measurements, and thermodynamic and environmental modeling to investigate water exchange between planetary surfaces and atmospheres and assess the implications for habitability.

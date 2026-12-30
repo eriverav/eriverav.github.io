@@ -1,0 +1,6 @@
+---
+import cards from '../content/research-themes.json';
+---
+<div class="research-grid">
+  {cards.map(card=><a class="research-card" href={`/research/#${card.id}`}>{card.secondImage ? <div class="card-image-pair"><img src={card.image} alt={card.alt} loading="lazy"/><img src={card.secondImage} alt={card.secondAlt} loading="lazy"/></div> : <img class:list={[card.id !== "exploration" && "science-image"]} src={card.image} alt={card.alt} loading="lazy"/>}<div><h3>{card.title}</h3><p>{card.description}</p>{card.credit && <small class="card-credit">Image: {card.credit}</small>}<span class="card-link">Explore research <span aria-hidden="true">→</span></span></div></a>)}
+</div>

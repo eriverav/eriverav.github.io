@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import {Content, frontmatter} from '../content/about.md';
+import site from '../content/site.json';
+---
+<Base title="About Me" section="about">
+  <PageTitle title="About Me" intro={frontmatter.subtitle}/>
+  <div class="wrap about-grid">
+    <aside><img class="about-portrait" src={site.portrait} alt={site.name}/><h2>{site.name}, Ph.D.</h2><p>{site.role}<br/>{site.affiliation}</p><a class="button primary" href={site.cv}>Download CV ↗</a><div class="aside-links"><a href={site.apl}>APL profile</a><a href={site.scholar}>Google Scholar</a><a href={site.ads}>NASA ADS</a></div></aside>
+    <div class="prose"><Content/><div class="two-grid"><a class="topic-card" href="/media/"><h3>{frontmatter.mediaTitle}</h3><p>{frontmatter.mediaDescription}</p></a><a class="topic-card" href="/recipes/"><h3>{frontmatter.recipesTitle}</h3><p>{frontmatter.recipesDescription}</p></a></div><p><a href="/documents/">Archived planetary science documents →</a></p></div>
+  </div>
+</Base>

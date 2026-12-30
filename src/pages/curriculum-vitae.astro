@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import site from '../content/site.json';
+import bibliography from '../content/publications.bib?raw';
+import bibtex from 'bibtex-parse-js';
+
+const records = bibtex.toJSON(bibliography)
+  .filter(e => ['article','incollection','inproceedings','book'].includes(e.entryType.toLowerCase()))
+  .map(e => {
+    const t = e.entryTags;
+    return {
+      key: e.citationKey,
+      title: t.title,
+      authors: t.author_display || t.author?.replace(/ and others\b/g, ', et al.').replace(/ and /g, '; '),
+      year: Number(t.year),
+      venue: t.journal || t.booktitle || t.publisher || '',
+      doi: t.doi,
+      isbn: t.isbn,
+      href: t.doi ? 'https://doi.org/'+t.doi : t.url
+    };
+  });
+if (records.some(e => !e.title || !e.authors || !Number.isInteger(e.year))) {
+  throw new Error('A publication is missing a title, author list, or year.');
+}
+const years = [...new Set(records.map(e=>e.year))].sort((a,b)=>b-a);
+const authorParts = text => text.split(/(Rivera-Valentín, E\. G\.)/g);
+---
+<Base title="Publications" section="publications">
+  <PageTitle title="Publications" intro="Peer-reviewed research and scientific contributions."/>
+  <div class="wrap content-page">
+    <section class="cv-panel cv-panel-top">
+      <div><h2>Curriculum Vitae</h2><p>Updated {site.cvDate}</p></div>
+      <a class="button primary" href={site.cv}>View or download PDF ↗</a>
+    </section>
+    <div class="two-grid publication-links">
+      <a href={site.scholar} class="topic-card"><h2>Google Scholar</h2><p>Publication list and citation profile.</p><span>Open profile ↗</span></a>
+      <a href={site.ads} class="topic-card"><h2>NASA ADS</h2><p>Discover publications and conference abstracts.</p><span>Search bibliography ↗</span></a>
+    </div>
+    <section class="publication-list" aria-labelledby="publications-heading">
+      <div class="section-heading"><div><h2 id="publications-heading">Refereed publications</h2><p>{records.length} entries, including one book chapter · * Students and postdocs advised</p></div></div>
+      {years.map(year=><section class="publication-year" aria-label={String(year)}>
+        <h3>{year}</h3>
+        <ol class="publication-items">
+          {records.filter(record=>record.year===year).map(record=><li id={record.key}>
+            <h4>{record.href ? <a href={record.href}>{record.title}</a> : record.title}</h4>
+            <p class="publication-authors">{authorParts(record.authors).map(part=>part==='Rivera-Valentín, E. G.'?<strong>{part}</strong>:part)}</p>
+            <p class="publication-venue"><em>{record.venue}</em>{record.doi && <> · <a href={record.href}>DOI ↗</a></>}{record.isbn && <> · <a href={record.href}>ISBN {record.isbn} ↗</a></>}</p>
+          </li>)}
+        </ol>
+      </section>)}
+    </section>
+  </div>
+</Base>

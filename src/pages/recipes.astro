@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import {Content} from '../content/recipes.md';
+---
+<Base title="Recipes" section="about">
+  <PageTitle title="Recipes" intro=""/>
+  <article class="wrap content-page prose legacy recipes"><Content/></article>
+</Base>

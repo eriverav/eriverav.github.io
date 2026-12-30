@@ -1,0 +1,1 @@
+I investigate planetary surfaces and environments through radar observations, laboratory experiments, and numerical modeling, with an emphasis on science that informs planetary exploration, defense, and protection.

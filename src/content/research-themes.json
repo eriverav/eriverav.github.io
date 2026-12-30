@@ -1,0 +1,35 @@
+[
+  {
+    "id": "exploration",
+    "title": "Planetary Exploration",
+    "image": "/images/MiniRF.jpg",
+    "alt": "Lunar Reconnaissance Orbiter above the Moon",
+    "description": "Characterizing planetary surfaces and subsurface environments through radar geology.",
+    "caption": "Lunar Reconnaissance Orbiter (LRO) above the Moon.",
+    "credit": "NASA/GSFC",
+    "source": "https://science.nasa.gov/lunar-science/programs/lunar-reconnaissance-orbiter/"
+  },
+  {
+    "id": "defense",
+    "title": "Planetary Defense",
+    "image": "/images/PIA22559.jpg",
+    "alt": "Bistatic radar images showing the two components of binary asteroid 2017 YE5",
+    "description": "Characterizing near-Earth asteroids through radar astronomy to inform planetary defense strategies.",
+    "caption": "Bistatic radar observations of binary asteroid 2017 YE5.",
+    "credit": "Arecibo/GBO/NSF/NASA/JPL-Caltech",
+    "source": "https://science.nasa.gov/photojournal/bi-static-radar-images-of-the-binary-asteroid-2017-ye5/"
+  },
+  {
+    "id": "habitability",
+    "title": "Planetary Protection & Habitability",
+    "image": "/images/PIA10910.jpg",
+    "alt": "Phoenix lander: exposed ice in the Dodo-Goldilocks trench, sol 20",
+    "description": "Investigating the stability and habitability of aqueous environments beyond Earth.",
+    "caption": "Phoenix: ice sublimation in the Dodo-Goldilocks trench (sol 20, left; sol 24, right).",
+    "credit": "NASA/JPL-Caltech/University of Arizona/Texas A&M University",
+    "source": "https://science.nasa.gov/photojournal/ice-on-mars-now-you-see-it/",
+    "secondImage": "/images/PIA10911.jpg",
+    "secondAlt": "The same trench on sol 24 after ice sublimation",
+    "secondSource": "https://science.nasa.gov/photojournal/ice-on-mars-now-its-gone/"
+  }
+]

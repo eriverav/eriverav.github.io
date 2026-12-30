@@ -1,0 +1,52 @@
+---
+import site from '../content/site.json';
+import '../styles/global.css';
+const { title, description=`Personal website of ${site.name}, planetary radar scientist.`, section='' } = Astro.props;
+const nav = [
+  {name:'Home',href:'/',key:'home'},
+  {name:'Research',href:'/research/',key:'research'},
+  {name:'Publications',href:'/curriculum-vitae/',key:'publications'},
+  {name:'Community',href:'/community/',key:'community'},
+  {name:'About Me',href:'/about/',key:'about'}
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <link rel="icon" href={site.logo} />
+  <title>{title === site.title ? title : `${title} | ${site.title}`}</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="PlanetTreky home">
+        <img src={site.logo} alt="" width="56" height="56" />
+        <span><strong>{site.title}</strong><small>{site.tagline}</small></span>
+      </a>
+      <nav aria-label="Main navigation" class="main-nav">
+        {nav.map(item => item.key === 'community' ? <details class="nav-dropdown">
+          <summary class:list={[section===item.key && 'active']}>Community <span aria-hidden="true">⌄</span></summary>
+          <div class="dropdown-menu">
+            <a href={item.href} aria-current={Astro.url.pathname===item.href?'page':undefined}>Community overview</a>
+            <a href="/boricua-planeteers/">Boricua Planeteers</a>
+            <a href="/idea/">IDEA</a>
+          </div>
+        </details> : <a href={item.href} class:list={[section===item.key && 'active']} aria-current={section===item.key?'page':undefined}>{item.name}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand"><img src={site.logo} width="48" height="48" alt="" /><div><strong>PlanetTreky</strong><br/><span>{site.name}</span></div></div>
+      <div class="footer-links"><a href={site.scholar}>Google Scholar</a><a href={site.ads}>NASA ADS</a><a href={site.apl}>APL profile</a></div>
+      <p class="disclaimer">Any opinions, findings, or recommendations expressed here are those of the author and do not necessarily reflect the views of their employer or NASA. Logo by <a href="https://www.jamestuttlekeane.com/">Dr. James Tuttle Keane</a>.</p>
+      <small>© {new Date().getFullYear()} {site.name}</small>
+    </div>
+  </footer>
+</body>
+</html>

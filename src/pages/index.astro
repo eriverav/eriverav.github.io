@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import ResearchCards from '../components/ResearchCards.astro';
+import {Content as HomeText} from '../content/home.md';
+import site from '../content/site.json';
+---
+<Base title="PlanetTreky" section="home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="scientist"><img src={site.portrait} alt={site.name} width="80" height="80"/><div><p class="eyebrow">{site.role}</p><span>{site.affiliation}</span></div></div>
+        <h1>Edgard G.<br/>Rivera-Valentín<span class="degree">, Ph.D.</span></h1>
+        <div class="hero-description"><HomeText/></div>
+        <div class="hero-buttons"><a class="button primary" href="/research/">Explore my research</a><a class="button outline" href={site.cv}>Curriculum vitae <span aria-hidden="true">↗</span></a></div>
+        <div class="profile-links"><a href={site.scholar}>Google Scholar</a><a href={site.ads}>NASA ADS</a><a href={site.apl}>APL profile</a></div>
+      </div>
+      <div class="hero-image"><img src="/images/26114409_10100143625610419_4214682306718828593_o.jpg" alt="Arecibo Observatory’s suspended platform and Gregorian dome above the forest"/><div class="image-caption"><span class="dot"></span> Arecibo Observatory, Puerto Rico · Photo by Edgard Rivera-Valentín</div></div>
+    </div>
+  </section>
+  <section class="wrap home-research"><div class="section-heading"><div><h2>Research</h2><p>Applied planetary science across the Solar System.</p></div><a class="section-link" href="/research/">All research →</a></div><ResearchCards/></section>
+</Base>

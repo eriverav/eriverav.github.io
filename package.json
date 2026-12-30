@@ -1,0 +1,17 @@
+{
+  "name": "planettreky",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/make-preview.mjs",
+    "preview": "astro preview",
+    "test": "node tests/check-build.mjs"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "astro": "^7.5.4",
+    "bibtex-parse-js": "^0.0.24"
+  },
+  "private": true
+}

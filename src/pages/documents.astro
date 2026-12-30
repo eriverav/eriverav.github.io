@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import {Content} from '../content/documents.md';
+---
+<Base title="Documents" section="about">
+  <PageTitle title="Documents" intro="Archived resources for planetary science"/>
+  <article class="wrap content-page prose legacy documents"><Content/></article>
+</Base>

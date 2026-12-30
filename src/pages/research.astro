@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import {Content as Intro} from '../content/research.md';
+import {Content as Exploration} from '../content/exploration.md';
+import {Content as Defense} from '../content/defense.md';
+import {Content as Habitability} from '../content/habitability.md';
+import themes from '../content/research-themes.json';
+import missions from '../content/missions.json';
+const descriptions = [Exploration, Defense, Habitability];
+---
+<Base title="Research" section="research">
+  <PageTitle title="Research" intro="Applied planetary science"/>
+  <div class="wrap research-page">
+    <div class="prose intro"><Intro/></div>
+    <nav class="section-nav" aria-label="Research themes"><a href="#exploration">Exploration</a><a href="#defense">Defense</a><a href="#habitability">Protection & habitability</a><a href="#missions">Missions</a></nav>
+    {themes.map((theme, i) => {
+      const Description = descriptions[i];
+      return <section class="theme-row" id={theme.id}>
+        <figure class:list={["theme-figure", theme.id !== "exploration" && "science-figure"]}>
+          {theme.secondImage ? <div class="theme-image-pair"><img src={theme.image} alt={theme.alt} loading="lazy"/><img src={theme.secondImage} alt={theme.secondAlt} loading="lazy"/></div> : <img src={theme.image} alt={theme.alt} loading="lazy"/>}
+          <figcaption>{theme.caption}{theme.credit && <small>Credit: <a href={theme.source}>{theme.credit}</a>{theme.secondSource && <> · <a href={theme.secondSource}>Sol 24 image</a></>}</small>}</figcaption>
+        </figure>
+        <div class="prose"><h2>{theme.title}</h2><Description/></div>
+      </section>;
+    })}
+    <section class="missions" id="missions">
+      <h2>Mission Involvement</h2>
+      <div class="mission-grid">
+        {missions.map(mission => <article class="mission-card">
+          <h3><a href={mission.url}>{mission.title} ↗</a></h3>
+          <p class="mission-role">{mission.role}</p>
+          <p>{mission.summary}</p>
+        </article>)}
+      </div>
+    </section>
+    <a class="button primary" href="/curriculum-vitae/">Explore publications →</a>
+  </div>
+</Base>
